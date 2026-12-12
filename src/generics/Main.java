@@ -11,5 +11,18 @@ public class Main {
         carros.add(new Honda("Civic", 2022));
         carros.add(new Toyota("Corolla", 2023));
         carros.add(new Fiat("Argo", 2021));
+
+        List<Honda> hondas = new ArrayList<>();
+        hondas.add(new Honda("City", 2024));
+
+        imprimirCarros(carros);
+        imprimirCarros(hondas);
+    }
+
+    // O wildcard aceita a lista de Carro e a de qualquer filha. Com List<Carro>, a lista de Honda não seria aceita.
+    public static void imprimirCarros(List<? extends Carro> carros) {
+        for (Carro carro : carros) {
+            System.out.println(carro);
+        }
     }
 }
